@@ -17,7 +17,11 @@ public:
     bool addRoad( const string& source, const string& destination,double distance  );
 
     void displayNetwork() const;
+    
+    void bfs(const string& start) const;
 
+    void dfs(const string& start) const;
+    
 };
 
 #endif
