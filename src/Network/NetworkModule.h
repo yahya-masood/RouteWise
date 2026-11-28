@@ -21,7 +21,12 @@ public:
     void bfs(const string& start) const;
 
     void dfs(const string& start) const;
-    
+
+    bool isReachable(const string& source,const string& destination ) const;
+
+    void shortestPath( const string& source, const string& destination ) const;
+
+    void minimumSpanningTree() const;
 };
 
 #endif
