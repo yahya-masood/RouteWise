@@ -1,0 +1,23 @@
+#ifndef NETWORKMODULE_H
+#define NETWORKMODULE_H
+
+#include <string>
+#include "Graph.h"
+
+using namespace std;
+
+class NetworkModule
+{
+private:
+    Graph graph;
+
+public:
+    bool addLocation(const string& name);
+
+    bool addRoad( const string& source, const string& destination,double distance  );
+
+    void displayNetwork() const;
+
+};
+
+#endif
