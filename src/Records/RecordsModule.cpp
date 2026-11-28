@@ -47,3 +47,22 @@ bool RecordsModule::resizeParcelArray() {
 
     return true;
 }
+
+bool RecordsModule::addCustomer(const Customer& customer) {
+
+    if (findCustomer(customer.customerId) != NULL) {
+        return false;
+    }
+
+    return customers.add(customer);
+}
+
+Customer* RecordsModule::findCustomer(int customerId) {
+
+    return customers.find(customerId);
+}
+
+int RecordsModule::customerCount() const {
+
+    return customers.getCount();
+}
