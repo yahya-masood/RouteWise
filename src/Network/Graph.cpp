@@ -43,7 +43,6 @@ int Graph::findCity(string name) const
     return -1;
 }
 
-// Add Location
 bool Graph::addLocation(string name)
 {
     if (cityCount >= MAX)
@@ -74,7 +73,6 @@ bool Graph::addLocation(string name)
     return true;
 }
 
-// Add Road
 bool Graph::addRoad(string source, string destination, double distance)
 {
     int src = findCity(source);
@@ -104,7 +102,6 @@ bool Graph::addRoad(string source, string destination, double distance)
         return false;
     }
 
-    // Add road in source linked list
     Edge* newEdge = new Edge;
 
     newEdge->destination = dest;
@@ -112,8 +109,6 @@ bool Graph::addRoad(string source, string destination, double distance)
     newEdge->next = head[src];
 
     head[src] = newEdge;
-
-    // Add road in destination linked list
     Edge* newEdge2 = new Edge;
 
     newEdge2->destination = src;
@@ -121,8 +116,6 @@ bool Graph::addRoad(string source, string destination, double distance)
     newEdge2->next = head[dest];
 
     head[dest] = newEdge2;
-
-    // Update adjacency matrix
     matrix[src][dest] = distance;
     matrix[dest][src] = distance;
 
@@ -131,7 +124,6 @@ bool Graph::addRoad(string source, string destination, double distance)
     return true;
 }
 
-// Display Network
 void Graph::displayNetwork() const
 {
     if (cityCount == 0)
@@ -170,7 +162,6 @@ void Graph::displayNetwork() const
     }
 }
 
-// BFS
 void Graph::bfs(string start) const
 {
     int startIndex = findCity(start);
@@ -217,7 +208,6 @@ void Graph::bfs(string start) const
     cout << endl;
 }
 
-// DFS Helper
 void Graph::dfsRec(int index, bool visited[]) const
 {
     visited[index] = true;
@@ -239,7 +229,6 @@ void Graph::dfsRec(int index, bool visited[]) const
     }
 }
 
-// DFS
 void Graph::dfs(string start) const
 {
     int startIndex = findCity(start);
@@ -259,7 +248,6 @@ void Graph::dfs(string start) const
     cout << endl;
 }
 
-// Reachability
 bool Graph::isReachable(string source, string destination) const
 {
     int src = findCity(source);
@@ -307,7 +295,6 @@ bool Graph::isReachable(string source, string destination) const
     return false;
 }
 
-// Shortest Path using Dijkstra
 void Graph::shortestPath(string source, string destination) const
 {
     int src = findCity(source);
@@ -374,7 +361,6 @@ void Graph::shortestPath(string source, string destination) const
         return;
     }
 
-    // Build path in reverse order
     int path[MAX];
     int pathCount = 0;
 
@@ -402,7 +388,6 @@ void Graph::shortestPath(string source, string destination) const
          << distance[dest] << " km" << endl;
 }
 
-// Minimum Spanning Tree using Prim
 void Graph::minimumSpanningTree() const
 {
     if (cityCount == 0)
