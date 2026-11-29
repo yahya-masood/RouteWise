@@ -423,7 +423,6 @@ Screenshots are stored in the [`screenshots/`](screenshots/) folder.
 | Route optimization | `screenshots/shortest_path.png` |
 | Minimum spanning tree | `screenshots/mst.png` |
 
-*(Images will be added after final testing.)*
 
 ---
 
